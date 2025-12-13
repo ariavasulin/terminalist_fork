@@ -10,10 +10,11 @@ use crate::ui::components::scrollbar_helper::ScrollbarHelper;
 use crate::ui::components::sidebar_item_component::{SidebarItem, SidebarItemType};
 use crate::ui::core::SidebarSelection;
 use crate::ui::core::{actions::Action, Component};
+use crate::ui::theme::Theme;
 use crossterm::event::{KeyCode, KeyEvent, MouseButton, MouseEvent, MouseEventKind};
 use ratatui::{
     layout::Rect,
-    style::{Color, Style},
+    style::Style,
     widgets::{block::BorderType, Block, Borders, List, ListItem, ListState},
     Frame,
 };
@@ -503,10 +504,10 @@ impl Component for SidebarComponent {
                     .borders(Borders::ALL)
                     .border_type(BorderType::Rounded)
                     .title("Navigation")
-                    .title_style(Style::default().fg(Color::White))
-                    .border_style(Style::default().fg(Color::DarkGray)),
+                    .title_style(Style::default().fg(Theme::TEXT_PRIMARY))
+                    .border_style(Style::default().fg(Theme::BORDER)),
             )
-            .style(Style::default().fg(Color::White));
+            .style(Style::default().fg(Theme::TEXT_PRIMARY));
 
         f.render_stateful_widget(list, list_area, &mut self.list_state);
 

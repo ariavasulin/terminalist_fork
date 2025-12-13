@@ -1,9 +1,9 @@
 use super::common::{self, shortcuts};
 use crate::icons::IconService;
 use crate::ui::layout::LayoutManager;
+use crate::ui::theme::Theme;
 use ratatui::{
     layout::{Constraint, Direction, Layout, Rect},
-    style::Color,
     widgets::Clear,
     Frame,
 };
@@ -19,7 +19,7 @@ pub fn render_project_creation_dialog(
     let dialog_area = LayoutManager::centered_rect_lines(65, 12, area);
     f.render_widget(Clear, dialog_area);
 
-    let main_block = common::create_dialog_block("New Project", Color::Magenta);
+    let main_block = common::create_dialog_block("New Project", Theme::HEADER);
 
     // Create layout for content
     let inner_area = main_block.inner(dialog_area);
@@ -51,10 +51,10 @@ pub fn render_project_creation_dialog(
     let parent_paragraph = common::create_selection_paragraph(parent_project_name, "Parent Project");
 
     let instructions = [
-        ("Enter", Color::Green, " Create Project"),
+        ("Enter", Theme::STATUS_COMPLETED, " Create Project"),
         shortcuts::SEPARATOR,
         shortcuts::TAB_SELECT,
-        (" Parent", Color::Gray, ""),
+        (" Parent", Theme::TEXT_SECONDARY, ""),
         shortcuts::SEPARATOR,
         shortcuts::ESC_CANCEL,
     ];
@@ -71,7 +71,7 @@ pub fn render_project_edit_dialog(f: &mut Frame, area: Rect, _icons: &IconServic
     let dialog_area = LayoutManager::centered_rect_lines(65, 9, area);
     f.render_widget(Clear, dialog_area);
 
-    let main_block = common::create_dialog_block("Edit Project", Color::Yellow);
+    let main_block = common::create_dialog_block("Edit Project", Theme::HEADER);
 
     // Create layout for content
     let inner_area = main_block.inner(dialog_area);
@@ -88,7 +88,7 @@ pub fn render_project_edit_dialog(f: &mut Frame, area: Rect, _icons: &IconServic
     let input_paragraph = common::create_input_paragraph(input_buffer, "Project Name");
 
     let instructions = [
-        ("Enter", Color::Green, " Save Changes"),
+        ("Enter", Theme::STATUS_COMPLETED, " Save Changes"),
         shortcuts::SEPARATOR,
         shortcuts::ESC_CANCEL,
     ];

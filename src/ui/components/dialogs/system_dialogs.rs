@@ -1,6 +1,7 @@
 use crate::icons::IconService;
 use crate::logger;
 use crate::ui::layout::LayoutManager;
+use crate::ui::theme::Theme;
 use ratatui::{
     layout::{Alignment, Constraint, Direction, Layout, Rect},
     style::{Color, Modifier, Style},
@@ -69,12 +70,12 @@ fn render_scrollable_message_dialog(
     };
 
     let message_paragraph = Paragraph::new(message_text)
-        .style(Style::default().fg(Color::White))
+        .style(Style::default().fg(Theme::TEXT_PRIMARY))
         .alignment(Alignment::Left)
         .wrap(ratatui::widgets::Wrap { trim: true });
 
     let instructions_paragraph = Paragraph::new(instructions)
-        .style(Style::default().fg(Color::Gray))
+        .style(Style::default().fg(Theme::TEXT_SECONDARY))
         .alignment(Alignment::Center);
 
     f.render_widget(block, dialog_area);
@@ -87,8 +88,8 @@ fn render_scrollable_message_dialog(
             .end_symbol(Some("↓"))
             .track_symbol(Some("│"))
             .thumb_symbol("▐")
-            .style(Style::default().fg(Color::Gray))
-            .thumb_style(Style::default().fg(Color::White));
+            .style(Style::default().fg(Theme::BORDER))
+            .thumb_style(Style::default().fg(Theme::TEXT_PRIMARY));
 
         f.render_stateful_widget(scrollbar, content_area, scrollbar_state);
     }
@@ -104,8 +105,8 @@ pub fn render_delete_confirmation_dialog(f: &mut Frame, area: Rect, icons: &Icon
         .borders(Borders::ALL)
         .border_type(BorderType::Rounded)
         .title(title)
-        .title_style(Style::default().fg(Color::Red).add_modifier(Modifier::BOLD))
-        .style(Style::default().fg(Color::Red));
+        .title_style(Style::default().fg(Theme::STATUS_DELETED).add_modifier(Modifier::BOLD))
+        .style(Style::default().fg(Theme::STATUS_DELETED));
 
     // Create layout for content
     let inner_area = main_block.inner(dialog_area);
@@ -122,14 +123,14 @@ pub fn render_delete_confirmation_dialog(f: &mut Frame, area: Rect, icons: &Icon
     // Confirmation message
     let message = format!("Are you sure you want to delete this {}?", item_type);
     let message_paragraph = Paragraph::new(message)
-        .style(Style::default().fg(Color::White))
+        .style(Style::default().fg(Theme::TEXT_PRIMARY))
         .alignment(Alignment::Center);
 
     // Enhanced instructions with color-coded shortcuts
     let instructions = vec![
-        ("Enter", Color::Red, " Delete"),
-        (" • ", Color::Gray, ""),
-        ("Esc", Color::Green, " Cancel"),
+        ("Enter", Theme::STATUS_DELETED, " Delete"),
+        (" • ", Theme::TEXT_SECONDARY, ""),
+        ("Esc", Theme::STATUS_COMPLETED, " Cancel"),
     ];
 
     let mut instruction_text = Vec::new();
@@ -138,7 +139,7 @@ pub fn render_delete_confirmation_dialog(f: &mut Frame, area: Rect, icons: &Icon
             key,
             Style::default().fg(color).add_modifier(Modifier::BOLD),
         ));
-        instruction_text.push(ratatui::text::Span::styled(desc, Style::default().fg(Color::Gray)));
+        instruction_text.push(ratatui::text::Span::styled(desc, Style::default().fg(Theme::TEXT_SECONDARY)));
     }
 
     let instructions_paragraph =
@@ -160,7 +161,7 @@ pub fn render_info_dialog(
 ) {
     let config = ScrollableDialogConfig {
         title: format!("{} Info", icons.info()),
-        color: Color::Blue,
+        color: Theme::STATUS_SELECTED,
         width_percent: 60,
         height_lines: 10,
     };
@@ -177,7 +178,7 @@ pub fn render_error_dialog(
 ) {
     let config = ScrollableDialogConfig {
         title: format!("{} Error", icons.warning()),
-        color: Color::Red,
+        color: Theme::STATUS_DELETED,
         width_percent: 70,
         height_lines: 12,
     };
@@ -289,7 +290,7 @@ Press 'Esc', '?' or 'h' to close this help panel
                 .title("📖 Help - Press 'Esc', '?' or 'h' to close")
                 .title_alignment(Alignment::Center),
         )
-        .style(Style::default().fg(Color::White))
+        .style(Style::default().fg(Theme::TEXT_PRIMARY))
         .alignment(Alignment::Left);
 
     f.render_widget(help_paragraph, help_content_area);
@@ -300,8 +301,8 @@ Press 'Esc', '?' or 'h' to close this help panel
             .end_symbol(Some("↓"))
             .track_symbol(Some("│"))
             .thumb_symbol("▐")
-            .style(Style::default().fg(Color::Gray))
-            .thumb_style(Style::default().fg(Color::White));
+            .style(Style::default().fg(Theme::BORDER))
+            .thumb_style(Style::default().fg(Theme::TEXT_PRIMARY));
 
         f.render_stateful_widget(scrollbar, help_content_area, scrollbar_state);
     }
@@ -351,7 +352,7 @@ pub fn render_logs_dialog(f: &mut Frame, area: Rect, scroll_offset: usize, scrol
                 .title("🔍 Debug Logs - Press 'Esc', 'G' or 'q' to close")
                 .title_alignment(Alignment::Center),
         )
-        .style(Style::default().fg(Color::White))
+        .style(Style::default().fg(Theme::TEXT_PRIMARY))
         .alignment(Alignment::Left);
 
     f.render_widget(logs_paragraph, logs_content_area);
@@ -362,8 +363,8 @@ pub fn render_logs_dialog(f: &mut Frame, area: Rect, scroll_offset: usize, scrol
             .end_symbol(Some("↓"))
             .track_symbol(Some("│"))
             .thumb_symbol("▐")
-            .style(Style::default().fg(Color::Gray))
-            .thumb_style(Style::default().fg(Color::White));
+            .style(Style::default().fg(Theme::BORDER))
+            .thumb_style(Style::default().fg(Theme::TEXT_PRIMARY));
 
         f.render_stateful_widget(scrollbar, logs_content_area, scrollbar_state);
     }

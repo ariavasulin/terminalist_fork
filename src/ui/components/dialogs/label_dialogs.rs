@@ -1,9 +1,9 @@
 use super::common::{self, shortcuts};
 use crate::icons::IconService;
 use crate::ui::layout::LayoutManager;
+use crate::ui::theme::Theme;
 use ratatui::{
     layout::{Constraint, Direction, Layout, Rect},
-    style::Color,
     widgets::Clear,
     Frame,
 };
@@ -13,7 +13,7 @@ fn render_label_dialog(f: &mut Frame, area: Rect, _icons: &IconService, input_bu
     f.render_widget(Clear, dialog_area);
 
     let title = if is_editing { "Edit Label" } else { "New Label" };
-    let main_block = common::create_dialog_block(title, Color::Cyan);
+    let main_block = common::create_dialog_block(title, Theme::HEADER);
 
     // Create layout for content
     let inner_area = main_block.inner(dialog_area);
@@ -31,9 +31,9 @@ fn render_label_dialog(f: &mut Frame, area: Rect, _icons: &IconService, input_bu
 
     // Instructions based on mode
     let action = if is_editing {
-        ("Enter", Color::Green, " Save Label")
+        ("Enter", Theme::STATUS_COMPLETED, " Save Label")
     } else {
-        ("Enter", Color::Green, " Create Label")
+        ("Enter", Theme::STATUS_COMPLETED, " Create Label")
     };
 
     let instructions = [action, shortcuts::SEPARATOR, shortcuts::ESC_CANCEL];

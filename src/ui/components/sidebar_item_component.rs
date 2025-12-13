@@ -6,8 +6,9 @@
 use crate::entities::{label, project};
 use crate::icons::IconService;
 use crate::ui::core::SidebarSelection;
+use crate::ui::theme::Theme;
 use ratatui::{
-    style::{Color, Modifier, Style},
+    style::{Modifier, Style},
     text::{Line, Span},
     widgets::ListItem,
 };
@@ -77,9 +78,9 @@ impl SidebarItem for SidebarItemType {
             SidebarItemType::SpecialView { name, selection } => {
                 let is_selected = current_selection == selection;
                 let style = if is_selected {
-                    Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)
+                    Style::default().fg(Theme::STATUS_SELECTED).add_modifier(Modifier::BOLD)
                 } else {
-                    Style::default().fg(Color::White)
+                    Style::default().fg(Theme::TEXT_PRIMARY)
                 };
 
                 let icon = match selection {
@@ -96,7 +97,7 @@ impl SidebarItem for SidebarItemType {
             }
 
             SidebarItemType::AccountFolder { name, is_expanded, .. } => {
-                let style = Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD);
+                let style = Style::default().fg(Theme::HEADER).add_modifier(Modifier::BOLD);
                 let arrow = if *is_expanded { "▼" } else { "▶" };
                 let icon = "📦";
 
@@ -121,9 +122,9 @@ impl SidebarItem for SidebarItemType {
                     SidebarSelection::Project(idx) if idx == original_index
                 );
                 let style = if is_selected {
-                    Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)
+                    Style::default().fg(Theme::STATUS_SELECTED).add_modifier(Modifier::BOLD)
                 } else {
-                    Style::default().fg(Color::White)
+                    Style::default().fg(Theme::TEXT_PRIMARY)
                 };
 
                 let tree_prefix = if *depth > 0 {
@@ -151,7 +152,7 @@ impl SidebarItem for SidebarItemType {
                 }
 
                 if !tree_prefix.is_empty() {
-                    spans.push(Span::styled(tree_prefix, Style::default().fg(Color::DarkGray)));
+                    spans.push(Span::styled(tree_prefix, Style::default().fg(Theme::TREE_CONNECTOR)));
                 }
                 spans.push(Span::styled(icon.to_string(), style));
                 spans.push(Span::styled(project.name.clone(), style));
@@ -167,9 +168,9 @@ impl SidebarItem for SidebarItemType {
                     SidebarSelection::Label(idx) if idx == original_index
                 );
                 let style = if is_selected {
-                    Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)
+                    Style::default().fg(Theme::STATUS_SELECTED).add_modifier(Modifier::BOLD)
                 } else {
-                    Style::default().fg(Color::White)
+                    Style::default().fg(Theme::TEXT_PRIMARY)
                 };
 
                 ListItem::new(Line::from(vec![

@@ -396,9 +396,10 @@ impl DialogComponent {
     }
 
     fn render_task_search_dialog(&self, f: &mut Frame, area: Rect) {
+        use crate::ui::theme::Theme;
         use ratatui::{
             layout::{Constraint, Layout, Margin},
-            style::{Color, Style},
+            style::Style,
             widgets::{Block, Borders, Clear, List, ListItem, Paragraph},
         };
 
@@ -431,7 +432,7 @@ impl DialogComponent {
         let main_block = Block::default()
             .title(" Search Tasks ")
             .borders(Borders::ALL)
-            .style(Style::default().fg(Color::Gray));
+            .style(Style::default().fg(Theme::BORDER));
         f.render_widget(main_block, popup_area);
 
         // Render input field
@@ -439,7 +440,7 @@ impl DialogComponent {
             Block::default()
                 .borders(Borders::ALL)
                 .title("Query")
-                .style(Style::default().fg(Color::Gray)),
+                .style(Style::default().fg(Theme::BORDER)),
         );
         f.render_widget(input_paragraph, layout[0]);
 
@@ -486,7 +487,7 @@ impl DialogComponent {
         let results_block = Block::default()
             .borders(Borders::ALL)
             .title(results_text)
-            .style(Style::default().fg(Color::Gray));
+            .style(Style::default().fg(Theme::BORDER));
 
         let results_list_widget = List::new(results_list).block(results_block);
         f.render_widget(results_list_widget, layout[1]);

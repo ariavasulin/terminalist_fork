@@ -2,9 +2,9 @@ use super::common::{self, shortcuts};
 use crate::entities::project;
 use crate::icons::IconService;
 use crate::ui::layout::LayoutManager;
+use crate::ui::theme::Theme;
 use ratatui::{
     layout::{Constraint, Direction, Layout, Rect},
-    style::Color,
     widgets::Clear,
     Frame,
 };
@@ -22,7 +22,7 @@ pub fn render_task_dialog(
     let dialog_area = LayoutManager::centered_rect_lines(65, 12, area);
     f.render_widget(Clear, dialog_area);
 
-    let main_block = common::create_dialog_block(title, Color::Cyan);
+    let main_block = common::create_dialog_block(title, Theme::HEADER);
 
     // Create layout for content
     let inner_area = main_block.inner(dialog_area);
@@ -55,16 +55,16 @@ pub fn render_task_dialog(
 
     // Instructions based on mode
     let action = if is_editing {
-        ("Enter", Color::Green, " Save Task")
+        ("Enter", Theme::STATUS_COMPLETED, " Save Task")
     } else {
-        ("Enter", Color::Green, " Create Task")
+        ("Enter", Theme::STATUS_COMPLETED, " Create Task")
     };
 
     let instructions = [
         action,
         shortcuts::SEPARATOR,
         shortcuts::TAB_SELECT,
-        (" Project", Color::Gray, ""),
+        (" Project", Theme::TEXT_SECONDARY, ""),
         shortcuts::SEPARATOR,
         shortcuts::ESC_CANCEL,
     ];

@@ -1,3 +1,4 @@
+use crate::ui::theme::Theme;
 use ratatui::{
     layout::Alignment,
     style::{Color, Modifier, Style},
@@ -24,12 +25,12 @@ pub fn create_input_paragraph<'a>(input_buffer: &'a str, field_title: &str) -> P
         .borders(Borders::ALL)
         .border_type(BorderType::Rounded)
         .title(format!(" {} ", field_title))
-        .title_style(Style::default().fg(Color::White))
-        .style(Style::default().fg(Color::Gray));
+        .title_style(Style::default().fg(Theme::TEXT_PRIMARY))
+        .style(Style::default().fg(Theme::BORDER));
 
     Paragraph::new(input_display)
         .block(input_block)
-        .style(Style::default().fg(Color::White))
+        .style(Style::default().fg(Theme::TEXT_PRIMARY))
 }
 
 /// Creates a selection field block (read-only display with title)
@@ -38,10 +39,10 @@ pub fn create_selection_paragraph(value: String, field_title: &str) -> Paragraph
         .borders(Borders::ALL)
         .border_type(BorderType::Rounded)
         .title(format!(" {} ", field_title))
-        .title_style(Style::default().fg(Color::White))
-        .style(Style::default().fg(Color::Gray));
+        .title_style(Style::default().fg(Theme::TEXT_PRIMARY))
+        .style(Style::default().fg(Theme::BORDER));
 
-    Paragraph::new(value).block(block).style(Style::default().fg(Color::White))
+    Paragraph::new(value).block(block).style(Style::default().fg(Theme::TEXT_PRIMARY))
 }
 
 /// Instruction shortcut definition: (key, color, description)
@@ -55,7 +56,7 @@ pub fn create_instructions_paragraph<'a>(instructions: &[InstructionShortcut]) -
             *key,
             Style::default().fg(*color).add_modifier(Modifier::BOLD),
         ));
-        instruction_text.push(Span::styled(*desc, Style::default().fg(Color::Gray)));
+        instruction_text.push(Span::styled(*desc, Style::default().fg(Theme::TEXT_SECONDARY)));
     }
 
     Paragraph::new(Line::from(instruction_text)).alignment(Alignment::Center)
@@ -65,7 +66,7 @@ pub fn create_instructions_paragraph<'a>(instructions: &[InstructionShortcut]) -
 pub mod shortcuts {
     use super::*;
 
-    pub const SEPARATOR: InstructionShortcut = (" • ", Color::Gray, "");
-    pub const ESC_CANCEL: InstructionShortcut = ("Esc", Color::Red, " Cancel");
-    pub const TAB_SELECT: InstructionShortcut = ("Tab", Color::Cyan, " Select");
+    pub const SEPARATOR: InstructionShortcut = (" • ", Theme::TEXT_SECONDARY, "");
+    pub const ESC_CANCEL: InstructionShortcut = ("Esc", Theme::STATUS_DELETED, " Cancel");
+    pub const TAB_SELECT: InstructionShortcut = ("Tab", Theme::HEADER, " Select");
 }
